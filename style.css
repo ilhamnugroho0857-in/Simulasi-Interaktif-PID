@@ -1,0 +1,175 @@
+/* Animasi Silinder Rotary Dryer */
+        @keyframes roll-drum {
+            0% {
+                background-position: 0px 0;
+            }
+
+            100% {
+                background-position: 60px 0;
+            }
+        }
+
+        .drum-body {
+            background: linear-gradient(to bottom, #475569 0%, #1e293b 20%, #020617 50%, #1e293b 80%, #475569 100%);
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: inset 0 10px 20px rgba(0, 0, 0, 0.5), inset 0 -10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .drum-texture {
+            position: absolute;
+            inset: 0;
+            background-image: repeating-linear-gradient(90deg, transparent 0px, transparent 40px, rgba(0, 0, 0, 0.6) 40px, rgba(0, 0, 0, 0.6) 60px);
+            background-size: 60px 100%;
+            opacity: 0.7;
+        }
+
+        .drum-active .drum-texture {
+            animation: roll-drum 1.5s linear infinite;
+        }
+
+        /* Efek Panas (Glow) pada drum */
+        .heat-glow {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(239, 68, 68, var(--heat-opacity, 0)) 0%, transparent 70%);
+            mix-blend-mode: color-dodge;
+            transition: opacity 0.3s;
+        }
+
+        /* Animasi Roda Penopang */
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .wheel-spin {
+            animation: spin 0.8s linear infinite;
+        }
+
+        /* Animasi Api Pemanas */
+        @keyframes flicker {
+
+            0%,
+            100% {
+                transform: scaleY(1) scaleX(1);
+                opacity: 0.9;
+                filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.8));
+            }
+
+            50% {
+                transform: scaleY(1.1) scaleX(0.95);
+                opacity: 1;
+                filter: drop-shadow(0 0 20px rgba(249, 115, 22, 1));
+            }
+        }
+
+        .flame-active {
+            animation: flicker 0.1s infinite alternate;
+        }
+
+        /* 1. Animasi Sabuk Konveyor */
+        @keyframes move-conveyor {
+            from {
+                background-position: 0 0;
+            }
+
+            to {
+                background-position: -20px 0;
+            }
+        }
+
+        .conveyor-belt {
+            background-image: repeating-linear-gradient(90deg, #334155 0px, #334155 10px, #0f172a 10px, #0f172a 20px);
+            border-bottom: 2px solid #64748b;
+        }
+
+        .conveyor-active {
+            animation: move-conveyor 0.5s linear infinite;
+        }
+
+        /* 2. Animasi Uap Panas (Exhaust Steam) */
+        @keyframes rise-up {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(-40px) scale(2.5);
+                opacity: 0;
+            }
+        }
+
+        .smoke-particle {
+            position: absolute;
+            bottom: 0;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(203, 213, 225, 0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: rise-up 2s infinite ease-out;
+        }
+
+        /* 3. Animasi Alarm Bahaya */
+        @keyframes alarm-flash {
+
+            0%,
+            100% {
+                box-shadow: inset 0 0 0px rgba(239, 68, 68, 0);
+                border-color: #1e293b;
+            }
+
+            50% {
+                box-shadow: inset 0 0 40px rgba(239, 68, 68, 0.6);
+                border-color: #ef4444;
+            }
+        }
+
+        .alarm-state {
+            animation: alarm-flash 1s infinite;
+        }
+
+        /* Custom Scrollbar untuk Mobile Responsive Plant Area */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0f172a;
+            border-radius: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #0ea5e9;
+        }
+
+        /* Custom Input Range (Modern) */
+        input[type=range] {
+            accent-color: #0ea5e9;
+        }
+
+        /* Neon Text Utilities */
+        .neon-text-blue {
+            text-shadow: 0 0 10px rgba(14, 165, 233, 0.7);
+        }
+
+        .neon-text-red {
+            text-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
+        }
+
+        .neon-text-green {
+            text-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
+        }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } }
+.animate-shake { animation: shake 0.4s ease-in-out; }
+.log-error { color: #f87171; }
+.log-warn { color: #fbbf24; }
+.log-success { color: #4ade80; }

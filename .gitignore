@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Ignore env files if any
+.env
+.env.local
+
+# Build output if added later
+dist/
+dist-ssr/
+build/
